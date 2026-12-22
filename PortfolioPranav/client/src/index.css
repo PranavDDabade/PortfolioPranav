@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,800&family=Inter:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --bg-from: #2E0716;
+  --bg-to: #8A1C3D;
+  --accent: #F5C16C;
+  --accent-on-light: #8A1C3D;
+  --cream: #FBF8F1;
+  --card-tint: #F6EBE6;
+  --ink: #1F0610;
+}
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Big Shoulders', 'Arial Narrow', sans-serif;
+  --font-mono: 'Spline Sans Mono', monospace;
+  --color-paper: #FAF5F2;
+  --color-cream: #FBF8F1;
+  --color-line: #E0CEC7;
+  --color-ink: #1F0610;
+  --color-muted: #6B4451;
+  --color-wine: #8A1C3D;
+  --color-gold: #F5C16C;
+  --color-blush: #F6EBE6;
+}
+
+@keyframes letter-rise {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes portrait-rise {
+  from {
+    transform: translateY(32px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    background: var(--color-paper);
+    color: var(--ink);
+    color-scheme: light;
+    scrollbar-color: var(--accent-on-light) var(--color-paper);
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-paper);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #B9919D;
+    border-radius: 9999px;
+    border: 2px solid var(--color-paper);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-on-light);
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid var(--accent-on-light);
+    outline-offset: 3px;
+  }
+
+  [data-surface='dark']
+    :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline-color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
