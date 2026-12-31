@@ -48,6 +48,10 @@ export type ProjectItem = {
   source?: string
   image?: string
   imageAlt?: string
+  phoneImage?: string
+  highlights?: string[]
+  flow?: string[]
+  panel?: string
   visualType?: 'image' | 'heartArt'
   order?: number
 }

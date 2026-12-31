@@ -19,7 +19,7 @@ type Tab = 'messages' | 'projects' | 'skills' | 'career' | 'profile'
 const inputCls =
   'min-h-10 w-full rounded-xl border border-line bg-white px-3 text-sm text-ink placeholder:text-muted/60'
 const btnDark =
-  'inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full bg-[var(--ink)] px-4 text-sm font-semibold text-[var(--cream)] transition hover:bg-[#3A0C1E] disabled:opacity-60'
+  'inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full bg-[var(--ink)] px-4 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--ink-hover)] disabled:opacity-60'
 const btnGhost =
   'inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-line bg-[var(--cream)] px-4 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--card-tint)]'
 
@@ -233,7 +233,7 @@ export default function AdminPage() {
   if (checkingAuth) {
     return (
       <div className="grid min-h-screen place-items-center bg-paper p-6 text-ink">
-        <p className="font-mono text-sm uppercase">Verifying session...</p>
+        <p className="text-sm">Verifying session...</p>
       </div>
     )
   }
@@ -243,7 +243,7 @@ export default function AdminPage() {
       <div className="grid min-h-screen place-items-center bg-paper p-4 text-ink">
         <div className="w-full max-w-md rounded-[22px] border border-line bg-cream p-7 shadow-lg">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-medium tracking-[.06em] text-[var(--accent-on-light)] uppercase">
+            <span className="text-sm font-semibold text-[var(--accent-on-light)]">
               Portfolio CMS
             </span>
             <Link to="/" className="text-sm font-semibold underline underline-offset-4">
@@ -296,7 +296,7 @@ export default function AdminPage() {
       <header className="border-b border-line bg-cream">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
           <div>
-            <p className="font-mono text-xs font-medium tracking-[.06em] text-[var(--accent-on-light)] uppercase">
+            <p className="text-sm font-semibold text-[var(--accent-on-light)]">
               MERN Portfolio Admin · {portfolio?.source === 'mongodb' ? 'MongoDB Live' : 'Fallback Mode'}
             </p>
             <h1 className="text-xl font-bold tracking-tight">Welcome, {user.name}</h1>
@@ -362,7 +362,7 @@ export default function AdminPage() {
                 <article key={msg._id} className="rounded-2xl border border-line bg-cream p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <span className="inline-block rounded-full bg-[var(--card-tint)] px-2.5 py-0.5 font-mono text-xs uppercase text-[var(--accent-on-light)]">
+                      <span className="inline-block rounded-full bg-[var(--card-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-on-light)]">
                         {msg.status}
                       </span>
                       <h2 className="mt-2 text-lg font-bold">{msg.subject}</h2>
@@ -406,7 +406,7 @@ export default function AdminPage() {
                 <article key={p._id || p.name} className="rounded-2xl border border-line bg-cream p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-mono text-xs text-[var(--accent-on-light)] uppercase">{p.type}</p>
+                      <p className="text-sm text-[var(--accent-on-light)]">{p.type}</p>
                       <h2 className="text-xl font-bold">{p.name}</h2>
                     </div>
                     {p._id && (

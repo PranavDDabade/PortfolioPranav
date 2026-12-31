@@ -1,10 +1,10 @@
 # Pranav Dabade — Full Stack Developer Portfolio (MERN)
 
-MERN stack implementation of the Figma portfolio design (**MongoDB, Express.js, React 19, Node.js, Tailwind CSS v4**).
+A MERN stack portfolio (**MongoDB, Express.js, React 19, Node.js, Tailwind CSS v4**).
 
 ## Structure
 
-- `client/` — React + TypeScript + Vite + Tailwind CSS v4 frontend preserving the Figma layout, typography, animations, and assets (`public/portfolio/*`).
+- `client/` — React + TypeScript + Vite + Tailwind CSS v4 frontend. Project screenshots are in `public/work/`, the photo and résumé in `public/portfolio/`.
 - `server/` — Node.js + Express + Mongoose REST API, JWT admin auth, rate-limited contact submissions, and automatic database seeding.
 
 ## Quick Start
@@ -22,6 +22,14 @@ MERN stack implementation of the Figma portfolio design (**MongoDB, Express.js, 
    ```bash
    npm run dev
    ```
+
+## Updating Content
+
+Content lives in `server/src/data/defaultPortfolio.js` and `client/src/data/fallbackPortfolio.ts` (shown when the API is not running). Keep the two the same. To copy the projects and skills into an existing database without deleting anything:
+
+```bash
+npm run update-content
+```
 
 ## Production Build
 

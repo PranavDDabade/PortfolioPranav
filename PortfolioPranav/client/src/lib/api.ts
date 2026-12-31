@@ -1,3 +1,4 @@
+import { CONTACT_FORM_URL } from '../config'
 import type { AdminUser, PortfolioData } from '../types/portfolio'
 
 const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
@@ -33,6 +34,17 @@ export function submitContactMessage(payload: {
     method: 'POST',
     body: JSON.stringify(payload),
   })
+}
+
+/** Emails a message to the site owner through Formspree. Throws unless it was accepted. */
+export async function emailContactMessage(payload: { name: string; email: string; message: string; _gotcha: string }) {
+  const response = await fetch(CONTACT_FORM_URL, {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...payload, subject: `Portfolio message from ${payload.name}` }),
+    signal: AbortSignal.timeout(20000),
+  })
+  if (!response.ok) throw new Error(`The message was not accepted (${response.status})`)
 }
 
 export function loginAdmin(email: string, password: string) {
