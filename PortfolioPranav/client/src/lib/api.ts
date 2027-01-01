@@ -24,18 +24,6 @@ export function fetchPortfolio() {
   return request<PortfolioData>('/api/portfolio')
 }
 
-export function submitContactMessage(payload: {
-  name: string
-  email: string
-  subject: string
-  message: string
-}) {
-  return request<{ message: string; id: string; createdAt: string }>('/api/contact', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  })
-}
-
 /** Emails a message to the site owner through Formspree. Throws unless it was accepted. */
 export async function emailContactMessage(payload: { name: string; email: string; message: string; _gotcha: string }) {
   const response = await fetch(CONTACT_FORM_URL, {

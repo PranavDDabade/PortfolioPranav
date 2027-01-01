@@ -246,7 +246,7 @@ export default function AdminPage() {
             <span className="text-sm font-semibold text-[var(--accent-on-light)]">
               Portfolio CMS
             </span>
-            <Link to="/" className="text-sm font-semibold underline underline-offset-4">
+            <Link reloadDocument to="/" className="text-sm font-semibold underline underline-offset-4">
               ← Back to site
             </Link>
           </div>
@@ -302,7 +302,7 @@ export default function AdminPage() {
             <h1 className="text-xl font-bold tracking-tight">Welcome, {user.name}</h1>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <Link to="/" className={btnGhost}>
+            <Link reloadDocument to="/" className={btnGhost}>
               View portfolio
             </Link>
             <button type="button" onClick={handleLogout} className={btnDark}>

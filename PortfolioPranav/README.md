@@ -18,18 +18,25 @@ A MERN stack portfolio (**MongoDB, Express.js, React 19, Node.js, Tailwind CSS v
    ```bash
    npm run seed
    ```
-4. Run both backend (`http://localhost:5000`) and frontend (`http://localhost:5173`):
+4. Run both backend (`http://localhost:5050`) and frontend (`http://localhost:5173`):
    ```bash
    npm run dev
    ```
 
 ## Updating Content
 
-Content lives in `server/src/data/defaultPortfolio.js` and `client/src/data/fallbackPortfolio.ts` (shown when the API is not running). Keep the two the same. To copy the projects and skills into an existing database without deleting anything:
+The public site reads its content from two files, with no API call:
 
-```bash
-npm run update-content
-```
+- `client/src/content/site.ts`: headline, about, services, skills, experience, education and contact links
+- `client/src/content/projects.ts`: project cards and case studies
+
+`client/src/content/todo.ts` lists facts still to confirm for each project. `npm run dev` shows them at the bottom of the case study. The production build leaves them out.
+
+Screenshots go in `client/public/work/` as `name.webp`, plus smaller copies named `name-480.webp`, `name-800.webp` and `name-1200.webp` for each width below the original's.
+
+Colours, type, spacing and radius are defined in `client/src/styles/tokens.css`.
+
+The admin page at `/admin` edits the MongoDB copy of the old content. Those edits do not change the public pages.
 
 ## Production Build
 
@@ -38,7 +45,7 @@ npm run build
 npm start
 ```
 
-When `client/dist` exists, Express serves the built React app and handles client-side routing alongside `/api/*`.
+After Vite finishes, `client/scripts/prerender.mjs` writes one complete HTML file per page, with its own title, description and share tags, plus `sitemap.xml` and `404.html`. When `client/dist` exists, Express serves those files alongside `/api/*`.
 
 ## API Endpoints
 

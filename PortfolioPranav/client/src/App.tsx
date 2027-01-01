@@ -1,28 +1,23 @@
-import { useLayoutEffect } from 'react'
-import type { ReactNode } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import PortfolioPage from './pages/PortfolioPage'
-import AdminPage from './pages/AdminPage'
+import { Suspense, lazy } from 'react'
+import { findProject } from './content/projects'
+import HomePage from './pages/HomePage'
+import NotFoundPage from './pages/NotFoundPage'
+import ProjectPage from './pages/ProjectPage'
 
-/** The public page is dark; the admin page keeps its light theme, including scrollbars and browser chrome. */
-function Theme({ name, children }: { name: 'dark' | 'light'; children: ReactNode }) {
-  useLayoutEffect(() => {
-    document.documentElement.dataset.theme = name
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', name === 'dark' ? '#070c0b' : '#ffffff')
-  }, [name])
-  return children
-}
+// Loaded only on /admin, so visitors never download it.
+const AdminApp = lazy(() => import('./pages/AdminApp'))
 
-export default function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Theme name="dark"><PortfolioPage /></Theme>} />
-        <Route path="/admin" element={<Theme name="light"><AdminPage /></Theme>} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
-  )
+/** Each address is its own HTML file, so pages link with plain anchors and need no client router. */
+export default function App({ path }: { path: string }) {
+  const clean = path.replace(/\.html$/, '').replace(/\/+$/, '') || '/'
+  if (clean === '/' || clean === '/index') return <HomePage />
+  if (clean === '/admin') {
+    return (
+      <Suspense fallback={null}>
+        <AdminApp />
+      </Suspense>
+    )
+  }
+  const project = findProject(clean.replace(/^\/work\//, ''))
+  return project && clean.startsWith('/work/') ? <ProjectPage project={project} /> : <NotFoundPage />
 }

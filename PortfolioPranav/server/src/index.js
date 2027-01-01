@@ -14,7 +14,7 @@ import { errorHandler } from './middleware/errorHandler.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
-const port = Number(process.env.PORT) || 5000
+const port = Number(process.env.PORT) || 5050
 
 app.use(helmet({ contentSecurityPolicy: false }))
 app.use(
@@ -40,10 +40,11 @@ app.use('/api/admin', adminRoutes)
 // Serve built React client in production if present
 const clientDist = path.resolve(__dirname, '../../client/dist')
 if (fs.existsSync(clientDist)) {
-  app.use(express.static(clientDist))
+  // Every page is its own HTML file, so /work/cloudvault serves work/cloudvault.html.
+  app.use(express.static(clientDist, { extensions: ['html'] }))
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api')) return next()
-    res.sendFile(path.join(clientDist, 'index.html'))
+    res.status(404).sendFile(path.join(clientDist, '404.html'))
   })
 }
 
