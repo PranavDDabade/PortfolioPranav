@@ -39,10 +39,6 @@
     min-height: 100svh;
     flex-direction: column;
     isolation: isolate;
-    /* Warm and cool light down the page, for the glass to pick up */
-    background:
-      radial-gradient(42rem 34rem at 96% 24rem, rgb(255 185 48 / 0.15), transparent 70%) 0 0 / 100% 110rem,
-      radial-gradient(44rem 36rem at 0% 72rem, rgb(140 165 210 / 0.17), transparent 70%) 0 0 / 100% 110rem;
     font-size: var(--text-body);
     line-height: 1.6;
   }
@@ -57,14 +53,6 @@
     background: url('/grain.png');
   }
 
-  /* Glass is kept for panes with something behind them, plus the one highlighted part of a case study.
-     Ordinary sections are not boxed. */
-  .glass {
-    border-radius: var(--radius-panel);
-    background: var(--glass-sheen);
-    box-shadow: var(--glass-edge), var(--glass-shadow);
-  }
-
   /* A frosted pane with content passing behind it. Its tint keeps text readable over any image. */
   .frost {
     background: var(--glass-sheen), var(--glass-tint);
@@ -77,7 +65,7 @@
   .site h2,
   .site h3 {
     font-family: var(--font-display);
-    font-weight: 650;
+    font-weight: 600;
     text-wrap: balance;
   }
 
@@ -103,6 +91,10 @@
     flex: 1;
     overflow-x: clip;
     outline: none;
+  }
+
+  .site strong {
+    font-weight: 600;
   }
 
   .lead {
@@ -162,9 +154,7 @@
   .button-solid,
   .button-sun {
     background: linear-gradient(#ffc652, #f5a91f);
-    box-shadow:
-      inset 0 1px 0 #ffe3a6,
-      0 0.625rem 1.875rem -0.625rem rgb(255 185 48 / 0.4);
+    box-shadow: inset 0 1px 0 #ffe3a6;
     color: var(--color-night);
   }
 
@@ -236,7 +226,7 @@
     align-items: center;
     font-family: var(--font-display);
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
     letter-spacing: -0.02em;
   }
@@ -268,7 +258,7 @@
     max-height: none;
     margin: 0;
     overscroll-behavior: contain;
-    background: radial-gradient(34rem 26rem at 100% 105%, rgb(255 185 48 / 0.28), transparent 72%), rgb(8 9 11 / 0.8);
+    background: rgb(8 9 11 / 0.8);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
     color: var(--color-ink);
@@ -409,7 +399,7 @@
     min-height: 2.75rem;
     padding-inline: 0.875rem;
     border-radius: var(--radius-control);
-    color: #d3d4d8;
+    color: var(--color-soft);
     font-size: var(--text-note);
     font-weight: 600;
     white-space: nowrap;
@@ -489,7 +479,7 @@
 
   .hero .lead {
     max-width: 32rem;
-    color: #d3d4d8;
+    color: var(--color-soft);
   }
 
   .hero .actions {
@@ -497,7 +487,7 @@
   }
 
   .hero-open {
-    color: var(--color-sun);
+    color: var(--color-ink);
     font-weight: 600;
   }
 
@@ -571,7 +561,7 @@
 
   .scene-text .quiet,
   .scene-text .card-kind {
-    color: #e6e7ea;
+    color: var(--color-soft);
   }
 
   .scene h3 {
@@ -586,7 +576,7 @@
   }
 
   .scene .button {
-    padding-inline: 1.0625rem;
+    padding-inline: 1rem;
   }
 
   .scene-kit {
@@ -618,21 +608,28 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 0.75rem;
-    color: #c6c8cf;
+    color: var(--color-soft);
   }
 
   .badge {
-    padding: 0.05rem 0.6rem;
-    border-radius: var(--radius-control);
-    background: rgb(255 255 255 / 0.14);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     color: var(--color-ink);
     font-size: var(--text-note);
     font-weight: 600;
   }
 
-  .badge-live {
-    background: rgb(255 185 48 / 0.16);
-    color: var(--color-sun);
+  .badge::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-muted);
+  }
+
+  .badge-live::before {
+    background: var(--color-sun);
   }
 
   /* The case study link covers the whole scene; the live link stays above it. */
@@ -678,7 +675,7 @@
     gap: 1.25rem;
     max-width: 40rem;
     margin-top: 1.5rem;
-    color: #e6e7ea;
+    color: var(--color-soft);
     font-size: var(--text-lead);
     line-height: 1.55;
   }
@@ -722,7 +719,7 @@
 
   .steps p {
     margin-top: 0.5rem;
-    color: #c6c8cf;
+    color: var(--color-soft);
   }
 
   .section-head {
@@ -840,7 +837,7 @@
   }
 
   .keyboard dt {
-    color: #c6c8cf;
+    color: var(--color-soft);
     font-size: var(--text-note);
     font-weight: 600;
   }
@@ -892,7 +889,7 @@
 
   /* Pressed keys sit lower in the board. */
   .key:is(:active, [aria-pressed='true']) {
-    translate: 0 0.1875rem;
+    translate: 0 0.25rem;
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.2),
       0 0 1.25rem rgb(255 185 48 / 0.35);
@@ -937,7 +934,7 @@
 
   .finale .lead {
     margin-top: 1.25rem;
-    color: #d3d4d8;
+    color: var(--color-soft);
   }
 
   .contact-mail {
@@ -982,7 +979,7 @@
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.5rem;
     font-weight: 600;
   }
 
@@ -1106,7 +1103,7 @@
     color: var(--color-sun);
     font-family: var(--font-display);
     font-size: 16cqi;
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: -0.04em;
   }
 
@@ -1166,7 +1163,7 @@
   }
 
   .case-facts dt {
-    color: #c6c8cf;
+    color: var(--color-soft);
     font-size: var(--text-note);
   }
 
@@ -1204,7 +1201,7 @@
   .features dt {
     font-family: var(--font-display);
     font-size: var(--text-h3);
-    font-weight: 650;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.015em;
   }
@@ -1254,8 +1251,7 @@
 
   .challenge-grid {
     display: grid;
-    gap: 2rem 4rem;
-    padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem);
+    gap: 1.25rem 5rem;
   }
 
   .challenge h2 {
@@ -1336,7 +1332,7 @@
     gap: 0.75rem;
     font-family: var(--font-display);
     font-size: var(--text-h2);
-    font-weight: 650;
+    font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.03em;
   }
@@ -1637,7 +1633,7 @@
     }
 
     .challenge-grid {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -1720,7 +1716,6 @@
 /* Solid panels for people who ask for less transparency. */
 @media (prefers-reduced-transparency: reduce) {
   .site .frost,
-  .site .glass,
   .site .menu {
     background: #17181c;
     -webkit-backdrop-filter: none;

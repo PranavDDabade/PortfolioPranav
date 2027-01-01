@@ -103,7 +103,7 @@ export default function ProjectPage({ project }: { project: Project }) {
         </div>
 
         <section className="wrap challenge" aria-labelledby="challenge-title">
-          <div className="challenge-grid glass">
+          <div className="challenge-grid">
             <h2 id="challenge-title">The hard part</h2>
             <div className="prose">
               <h3>{project.challenge.title}</h3>

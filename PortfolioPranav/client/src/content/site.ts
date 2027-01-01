@@ -8,7 +8,7 @@ export const profile = {
   place: 'Sangli, India',
   // TODO(Pranav): confirm what you are open to, and from when.
   availability: 'Open to internships, junior roles and small business projects',
-  headline: 'I design and build web apps for small businesses and product teams.',
+  headline: 'I design and build web apps for small businesses and product teams',
   intro:
     'I’m Pranav Dabade, a full stack developer from Sangli, India. I work with React, Node.js and MongoDB, and I’m growing in UI/UX design.',
   email: 'pranavddabade@gmail.com',
